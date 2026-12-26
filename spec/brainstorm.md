@@ -180,3 +180,11 @@ Open: how the player measures progress without a score, what happens when the ru
 ## 2026-12-26: Damage model clarified (supersedes the "interpretation" above)
 
 Damage is counted in apprentice-equivalents. A hit on a lone Grand Wizard (3,125) leaves 3,124, which splits into **4 Archmages, 4 Sorcerers, 4 Mages, 4 Adepts and 4 Apprentices** (4x625 + 4x125 + 4x25 + 4x5 + 4x1). In general, removing 1 breaks the smallest unit that can cover it into 4 of every level below it plus 4 of level 1 (the swarm is always representable in base 5 with at most 4 of each level).
+
+---
+
+## 2026-12-26: Merge rule (decided, supersedes the "15 entities" trigger)
+
+- **Merge when 5 entities of the same level exist**: they become 1 entity of the next level. The swarm therefore never holds more than 4 of any level, which is at most 24 bodies with 6 levels (4 each of levels 1-5, plus Grand Wizards at the top).
+- This is consistent with the damage rule: removing 1 apprentice-equivalent always leaves a valid swarm that needs no re-merge.
+- The earlier "15 entities, 5 morph" wording is replaced by this rule.
