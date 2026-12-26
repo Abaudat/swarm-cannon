@@ -197,3 +197,10 @@ Damage is counted in apprentice-equivalents. A hit on a lone Grand Wizard (3,125
 - Each entity **fires straight ahead** (up the screen), so a swarm that is wide enough **can split its fire between lanes**: entities over the enemy lane hit enemies, entities over the stream lane catch +1 gates, entities over the static lane damage the statue.
 - Consequence: swarm width (body count and spacing) and where the player parks it decide how much firepower each lane gets. Higher levels mean fewer, stronger bodies and therefore a narrower, more focused swarm.
 - Open: exact lane layout and how enemies connect with the swarm.
+
+---
+
+## 2026-12-26: Enemy contact
+
+- Enemies and bosses advance down the enemy lane toward a **line in front of the swarm**. Each one that crosses it deals its damage (1 per enemy, a scaling amount per boss) and is consumed. The swarm's position does not physically block anyone; the defence is shooting them before they reach the line.
+- Interpretation to confirm: the line is a fixed row just in front of the swarm's resting row, not something that follows the swarm sideways.
