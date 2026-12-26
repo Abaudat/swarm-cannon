@@ -135,3 +135,24 @@ Tension: the player can only be in one place, so every lane they serve is a lane
 ## 2026-12-26: Swarm entities
 
 Decision: the swarm entities are **apprentices or familiars** (not cannons or turrets). The player is the wizard directing them. Exact split between apprentices and familiars, and the evolution chain, still to be defined.
+
+---
+
+## 2026-12-26: Apprentices, familiars and evolution chain (decided)
+
+- **Swarm = apprentices** (tiny robed wizards, readable as a crowd silhouette). The player is the wizard directing them.
+- **Statues give familiars.** Grabbing one transforms the whole swarm into a different school of magic or attack type (examples: fire casters, an instant arcane beam, the equivalent of the laser tank). Evolution is about how many casters you have and how strong each is; statues are about how they cast.
+- **6 evolution levels**, merge ratio 5 into 1 (trigger at 15 entities, 5 merge into 1 of the next level):
+
+| Level | Name | Worth (apprentices) |
+|---|---|---|
+| 1 | Apprentice | 1 |
+| 2 | Adept | 5 |
+| 3 | Mage | 25 |
+| 4 | Sorcerer | 125 |
+| 5 | Archmage | 625 |
+| 6 | Grand Wizard | 3,125 |
+
+- Level 1 fires a small bolt; higher levels fire one big projectile that deals more damage to bosses or kills up to n enemies.
+- Each level must read at a glance in a mixed swarm (size, robe colour, aura).
+- The user wanted more than 3 levels; 6 accepted over a longer chain. Names are placeholders.
