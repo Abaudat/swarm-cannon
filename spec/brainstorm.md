@@ -264,3 +264,17 @@ Create a gorgeous, fully realized, real-time 3D prototype of a tiny wizard and a
 *Game-first constraints.* Thousands of units on screen (instancing, billboards or cheap impostors for the horde, fake global illumination with light blobs, baked-style gradients and additive glow rather than expensive real GI). Stable frame rate on a mid-range phone. Clean, minimal UI: lane feedback, boss health bars, nothing else. The world must read at the size of a phone feed: the clip of a swarm of apprentices merging into archmages and a boss falling should look beautiful in a short video. No exploration or first-person camera; instead, subtle camera sway, boss entrance moments, and a small cinematic push-in on merges and evolutions.
 
 *Final polish.* Inspect the rendered result in motion, from the phone viewport, and critique it as an art director: anything flat, artificial, repetitive, noisy or hard to read gets refined. I want to open the game and want to stay inside that little circle of lantern light for just one more run.
+
+---
+
+## 2026-12-26: Style decisions and prototype requirements
+
+Decided:
+- **Tone: warm storybook.** The adapted "Lantern Road" art direction above is accepted as the direction.
+- **Style: real-time 3D**, high camera behind the swarm, portrait-first for mobile.
+
+Requirements for the prototype (carry into the spec):
+- **Performance:** must stay smooth when running tests on desktop and mobile browser (thousands of units; instancing, impostors, cheap effects). Measure frame rate during testing, do not assume.
+- **No text in the game**, except numbers in the UI (gate multipliers, health bars, damage/count numbers). No words, tutorials in text, menus labels or logos in text; communication is through icons, colour, shape and animation. (This also applies to localisation: nothing to translate in-game.)
+- **No Z-fighting:** coplanar surfaces (road markings, decals, lane edges, gates on ground, shadows blobs, snow layers) must be offset or use depth-bias/polygon offset/render order, and the camera near/far must be tuned (consider logarithmic or reversed depth if needed).
+- **Balance:** the game must not be beatable by mindlessly spamming shots at the enemy lane. The three-lane choice must be a real decision: ignoring any lane for long must lose the run.
