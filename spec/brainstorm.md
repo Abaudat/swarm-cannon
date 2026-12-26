@@ -278,3 +278,13 @@ Requirements for the prototype (carry into the spec):
 - **No text in the game**, except numbers in the UI (gate multipliers, health bars, damage/count numbers). No words, tutorials in text, menus labels or logos in text; communication is through icons, colour, shape and animation. (This also applies to localisation: nothing to translate in-game.)
 - **No Z-fighting:** coplanar surfaces (road markings, decals, lane edges, gates on ground, shadows blobs, snow layers) must be offset or use depth-bias/polygon offset/render order, and the camera near/far must be tuned (consider logarithmic or reversed depth if needed).
 - **Balance:** the game must not be beatable by mindlessly spamming shots at the enemy lane. The three-lane choice must be a real decision: ignoring any lane for long must lose the run.
+
+---
+
+## 2026-12-26: Balance rule (decided)
+
+- **Killing gives nothing.** Shooting enemies and bosses only buys survival; no drops, no rewards.
+- The swarm grows only through the +1 stream, the big gates and the statues.
+- The horde (count, boss HP, boss damage) ramps faster than a non-growing swarm can handle, so shooting alone eventually loses; neglecting the enemy lane loses too (each enemy crossing the line removes 1).
+- Gates and statues that are not grabbed or broken scroll offscreen and are gone, so greed in one lane costs the others.
+- Next step: user said "let's get to it", so the spec freeze is proposed next.
