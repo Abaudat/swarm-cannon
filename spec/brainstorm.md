@@ -204,3 +204,12 @@ Damage is counted in apprentice-equivalents. A hit on a lone Grand Wizard (3,125
 
 - Enemies and bosses advance down the enemy lane toward a **line in front of the swarm**. Each one that crosses it deals its damage (1 per enemy, a scaling amount per boss) and is consumed. The swarm's position does not physically block anyone; the defence is shooting them before they reach the line.
 - Interpretation to confirm: the line is a fixed row just in front of the swarm's resting row, not something that follows the swarm sideways.
+
+---
+
+## 2026-12-26: Elevator pitch (draft v1, user's wording)
+
+> Your apprentices multiply, merge and grow into archmages. Hold back an endless horde while growing your magical squad.
+
+My draft that preceded it (for the log): "...but you can only fight on one lane at a time. Hold back an endless horde, catch the stream of free recruits, or crack open the statues for a new spell, before the next dragon reaches your line." The user's version drops the one-lane-at-a-time tension and the statue/spell choice.
+Open: whether the lane-splitting choice is the hook and should appear in the pitch; the pitch is still fairly generic.
