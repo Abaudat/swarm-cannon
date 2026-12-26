@@ -82,12 +82,15 @@ The swarm's total strength is its **worth**, counted in apprentices. Worth is sh
 - A swarm that never grows loses to the first boss. A swarm that ignores the enemy lane loses to the horde. A swarm that stays in a single lane for long loses.
 - A player who alternates lanes well can survive indefinitely into later boss cycles.
 
-### Initial tuning
-- Start: 1 apprentice.
-- Fire interval: 0.6 s per entity.
-- Stream lane: a +1 gate about every 0.7 s.
-- Reward lane: a big gate about every 8 s, a statue about every 12 s.
-- Horde pressure and boss arrival (about every 45 s) ramp up over the run; values are checked with a headless bot simulation so that no single-lane strategy survives and good lane switching does.
+### Tuning
+- Start: 1 apprentice. Fire interval: 0.6 s per entity. Swarm moves up to 16 units/s toward the pointer.
+- Stream lane: a +1 gate every 0.7 s. Reward lane: a big gate about every 8 s and a statue about every 12 s, never overlapping.
+- Road scroll speed 4 units/s (gates, statues). The horde marches at 5 units/s and bosses at 4.5 units/s, so both advance relative to the ground.
+- Horde density grows from 0.3 to 9 enemies per unit of road length over the run, starting 6 s in. A boss spawns 42 s in and then every 45 s; each boss arrives about 17 s after spawning.
+- Strength reference curve R(t) = 8 x 2^(t/55). Big add gates give about 12% of R(t) (also x2.5 on a rarer variant), multiplier gates (x2, then x3 after 150 s, x4 after 300 s) never add more than 1.5 R(t), so no single gate can run away with the economy.
+- Boss HP is 30 x R(arrival time) and boss damage is 14 x R(arrival time). Statue HP is 6 x 1.13^n for the n-th statue.
+- Bullet pierce by level (horde enemies killed per bullet): 1, 3, 6, 12, 24, 48. Beam shots pierce twice as many. Top-level entities are capped at 10 bodies; any further worth makes each of them proportionally stronger.
+- A headless bot simulation (`tools/balance.mjs`) checks the balance rules: bots that stay in one lane or only shoot die within about a minute, and a lane-switching bot survives much longer.
 
 ## Presentation
 - **Style:** real-time 3D, warm storybook look, high camera behind the swarm, portrait-first for mobile and fully playable on desktop.

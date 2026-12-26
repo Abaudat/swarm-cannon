@@ -8,29 +8,32 @@ export const CFG = {
   lineZ: -1.4,
   swarmZ: 0.2,
   scroll: 4.0, // gates and statues speed (units/s)
-  enemySpeed: 2.2,
-  bossSpeed: 1.7,
+  enemySpeed: 5.0, // screen speed; the road scrolls at `scroll`, so the horde marches forward relative to the ground
+  bossSpeed: 4.5,
+  hordeStart: 6,
   fireInterval: 0.6,
   bulletSpeed: 24,
   bulletRange: 62,
   startWorth: 1,
   topCap: 10, // max bodies of the top level; extra worth makes each stronger
-  slot: 0.62,
+  slot: 0.86,
+  unit: 1.35, // visual scale of apprentices
   // pierce count by level (how many horde enemies one bullet can kill)
   pierce: [1, 3, 6, 12, 24, 48],
   streamEvery: 0.7,
   bigGateEvery: 8,
   statueEvery: 12,
   bossEvery: 45,
-  firstBoss: 15,
-  enemyRate: (t) => Math.min(48, 1.6 + 0.075 * t),
+  firstBoss: 42,
+  enemyDensity: (t) => Math.min(9, 0.3 + 0.01 * t), // enemies per unit of road length
+  enemyRate: (t) => CFG.enemyDensity(t) * CFG.enemySpeed,
   refDouble: 55,
   addFrac: 0.12,
   multCap: 1.5, // a multiplier gate never gives more than this many reference strengths
-  bossHpMul: 45,
-  bossDmgMul: 20,
-  bossHp: (k) => Math.round(CFG.bossHpMul * ref(CFG.firstBoss + CFG.bossEvery * k + 46)),
-  bossDmg: (k) => Math.round(CFG.bossDmgMul * ref(CFG.firstBoss + CFG.bossEvery * k + 46)),
+  bossHpMul: 30,
+  bossDmgMul: 14,
+  bossHp: (k) => Math.round(CFG.bossHpMul * ref(CFG.firstBoss + CFG.bossEvery * k + 17)),
+  bossDmg: (k) => Math.round(CFG.bossDmgMul * ref(CFG.firstBoss + CFG.bossEvery * k + 17)),
   statueHp: (k) => Math.round(6 * Math.pow(1.13, k)),
 };
 
@@ -104,7 +107,7 @@ function reconcile(g, init) {
       }
     } else if (have.length < want) {
       for (let i = 0; i < want - have.length; i++) {
-        S.ents.push({ id: g.nextId++, level: L, x: S.cx, z: CFG.swarmZ, sx: S.cx, sz: CFG.swarmZ, cd: g.rand() * CFG.fireInterval, born: g.t, mult });
+        S.ents.push({ id: g.nextId++, level: L, x: S.cx, z: CFG.swarmZ, sx: S.cx, sz: CFG.swarmZ, cd: g.rand() * CFG.fireInterval, born: init ? -1 : g.t, mult });
       }
     }
   }
@@ -119,16 +122,16 @@ function layout(g) {
   const rows = [];
   for (let i = 0; i < n; i += cols) rows.push(ents.slice(i, i + cols));
   let maxw = 0;
-  const backZ = CFG.swarmZ + (rows.length - 1) * 0.62;
+  const backZ = CFG.swarmZ + (rows.length - 1) * 0.8;
   rows.forEach((row, ri) => {
     const w = (row.length - 1) * CFG.slot;
     maxw = Math.max(maxw, w);
     row.forEach((e, ci) => {
       e.sx = -w / 2 + ci * CFG.slot;
-      e.sz = backZ - ri * 0.62; // highest levels at the back, smallest in front
+      e.sz = backZ - ri * 0.8; // highest levels at the back, smallest in front
     });
   });
-  S.hw = Math.max(0.35, maxw / 2 + 0.4);
+  S.hw = Math.max(0.5, maxw / 2 + 0.55);
   S.rowsN = rows.length;
   S.dirty = false;
 }
@@ -184,7 +187,7 @@ function spawnStatue(g, z) {
 
 function spawnTick(g, dt, z0, scrollBy) {
   const T = g.timers;
-  T.stream -= dt; T.big -= dt; T.statue -= dt; T.rewardGuard -= dt; T.boss -= dt; T.enemy += dt * CFG.enemyRate(g.t);
+  T.stream -= dt; T.big -= dt; T.statue -= dt; T.rewardGuard -= dt; T.boss -= dt; T.enemy += !g.prewarming && g.t >= CFG.hordeStart ? dt * CFG.enemyRate(g.t) : 0;
   while (T.stream <= 0) { T.stream += CFG.streamEvery; g.gates.push({ id: g.nextId++, big: false, kind: 'add', v: 1, x: CFG.laneX[1], z: z0, half: 1.3 }); }
   if (T.big <= 0 && T.rewardGuard <= 0) { T.big = CFG.bigGateEvery * (0.8 + g.rand() * 0.4); spawnBigGate(g, z0); }
   if (T.statue <= 0 && T.rewardGuard <= 0) { T.statue = CFG.statueEvery * (0.8 + g.rand() * 0.4); spawnStatue(g, z0); }
@@ -200,7 +203,6 @@ function prewarm(g, secs) {
   for (let s = 0; s < secs; s += dt) {
     g.t += dt;
     spawnTick(g, dt, CFG.zFar, 0);
-    if (s < secs - 9) { g.timers.enemy = 0; g.enemies.length = 0; }
     for (const e of g.enemies) e.z += CFG.enemySpeed * e.spd * dt;
     for (const b of g.bosses) b.z += CFG.bossSpeed * dt;
     for (const o of g.gates) o.z += CFG.scroll * dt;
@@ -380,7 +382,7 @@ export function step(g, dt, targetX) {
   }
 
   // gates and content: collected when any part of the swarm overlaps while crossing the swarm band
-  const zLo = CFG.swarmZ - 0.9, zHi = CFG.swarmZ + 0.9 + (S.rowsN || 1) * 0.62;
+  const zLo = CFG.swarmZ - 0.9, zHi = CFG.swarmZ + 0.9 + (S.rowsN || 1) * 0.8;
   for (let i = g.gates.length - 1; i >= 0; i--) {
     const o = g.gates[i];
     if (o.z >= zLo && o.z <= zHi) {

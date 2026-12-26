@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0f1b36">
+<title>Swarm Cannon</title>
+<style>
+  :root { --amber: #ffc27a; --night: #0f1b36; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; background: var(--night); overflow: hidden; touch-action: none; overscroll-behavior: none; user-select: none; -webkit-user-select: none; font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif; }
+  canvas#game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  #ui { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+
+  /* numbers only: swarm worth, boss and statue health, popups */
+  .num { font-weight: 900; letter-spacing: 0.02em; color: #fff; text-shadow: 0 2px 0 rgba(20,10,40,.85), 0 0 12px rgba(255,194,122,.7); will-change: transform; }
+  #worth { position: absolute; left: 0; top: 0; font-size: clamp(20px, 4.2vmin, 34px); transform: translate(-50%, -50%); opacity: 0; transition: opacity .3s; color: #fff6dc; }
+  .bar { position: absolute; left: 0; top: 0; width: clamp(110px, 28vmin, 190px); transform: translate(-50%, -50%); text-align: center; will-change: transform; }
+  .bar .t { height: 14px; border-radius: 9px; background: rgba(8,12,30,.78); border: 2px solid rgba(255,225,170,.85); overflow: hidden; box-shadow: 0 0 14px rgba(255,170,80,.45); }
+  .bar .f { height: 100%; width: 100%; background: linear-gradient(90deg, #ff5a4a, #ffb04a); transform-origin: left; transition: transform .12s linear; }
+  .bar.statue { width: clamp(80px, 20vmin, 130px); }
+  .bar.statue .t { height: 10px; border-color: rgba(190,220,255,.85); box-shadow: 0 0 10px rgba(120,180,255,.5); }
+  .bar.statue .f { background: linear-gradient(90deg, #6fd0ff, #c9b8ff); }
+  .bar .n { font-size: clamp(14px, 3vmin, 22px); margin-bottom: 2px; }
+  .pop { position: absolute; left: 0; top: 0; font-size: clamp(22px, 5vmin, 40px); animation: pop 1s ease-out forwards; pointer-events: none; }
+  .pop.bad { color: #ff7b6e; text-shadow: 0 2px 0 rgba(40,0,10,.9), 0 0 14px rgba(255,60,40,.8); }
+  .pop.good { color: #ffe9a8; }
+  @keyframes pop { 0% { opacity: 0; transform: translate(-50%, -30%) scale(.6); } 15% { opacity: 1; transform: translate(-50%, -80%) scale(1.15); } 100% { opacity: 0; transform: translate(-50%, -260%) scale(1); } }
+  #school { position: absolute; left: max(14px, env(safe-area-inset-left)); top: max(14px, env(safe-area-inset-top)); width: clamp(38px, 8vmin, 56px); height: clamp(38px, 8vmin, 56px); border-radius: 50%; display: none; align-items: center; justify-content: center; background: rgba(8,12,30,.6); border: 2px solid rgba(255,225,170,.8); box-shadow: 0 0 16px currentColor; }
+  #school svg { width: 62%; height: 62%; }
+  #flash { position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(255,40,30,0) 40%, rgba(255,40,30,.55) 100%); opacity: 0; transition: opacity .25s; }
+
+  /* icon-only start and restart */
+  .overlay { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; flex-direction: column; gap: 28px; pointer-events: auto; background: radial-gradient(ellipse at center, rgba(10,16,40,.15), rgba(10,16,40,.7)); }
+  .overlay.show { display: flex; }
+  .btn { width: clamp(84px, 20vmin, 130px); height: clamp(84px, 20vmin, 130px); border-radius: 50%; border: 3px solid rgba(255,225,170,.95); background: radial-gradient(circle at 35% 30%, #ffdca0, #ff9f4a 70%, #c8571f); box-shadow: 0 0 40px rgba(255,160,70,.75), inset 0 -8px 18px rgba(120,40,0,.45); display: flex; align-items: center; justify-content: center; cursor: pointer; animation: breathe 1.8s ease-in-out infinite; }
+  .btn svg { width: 52%; height: 52%; filter: drop-shadow(0 2px 0 rgba(90,30,0,.5)); }
+  @keyframes breathe { 50% { transform: scale(1.07); box-shadow: 0 0 60px rgba(255,170,80,.95), inset 0 -8px 18px rgba(120,40,0,.45); } }
+  .hint { width: clamp(120px, 30vmin, 200px); height: 70px; position: relative; opacity: .95; }
+  .hint .hand { position: absolute; left: 50%; top: 10px; width: 46px; height: 46px; margin-left: -23px; animation: sway 2.2s ease-in-out infinite; }
+  .hint .rail { position: absolute; left: 0; right: 0; top: 44px; height: 4px; border-radius: 3px; background: linear-gradient(90deg, transparent, rgba(255,225,170,.9), transparent); }
+  @keyframes sway { 0%, 100% { transform: translateX(-52px); } 50% { transform: translateX(52px); } }
+  #boss-icons { display: flex; gap: 10px; }
+  #boss-icons .bi { width: clamp(28px, 6vmin, 42px); height: clamp(28px, 6vmin, 42px); border-radius: 50%; border: 2px solid rgba(255,225,170,.35); background: rgba(8,12,30,.55); display: flex; align-items: center; justify-content: center; opacity: .35; }
+  #boss-icons .bi.on { opacity: 1; border-color: rgba(255,225,170,.95); box-shadow: 0 0 14px rgba(255,170,80,.7); }
+  #boss-icons svg { width: 64%; height: 64%; fill: #ffe9c0; }
+  #debug { position: absolute; right: 8px; top: 8px; font: 12px monospace; color: #9f9; background: rgba(0,0,0,.55); padding: 4px 6px; border-radius: 4px; display: none; white-space: pre; }
+  #boot { position: fixed; inset: 0; background: var(--night); display: flex; align-items: center; justify-content: center; transition: opacity .6s; z-index: 5; }
+  #boot i { width: 46px; height: 46px; border-radius: 50%; border: 4px solid rgba(255,194,122,.25); border-top-color: var(--amber); animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="ui">
+  <div id="flash"></div>
+  <div id="school"></div>
+  <div id="worth" class="num"></div>
+  <div id="debug"></div>
+  <div id="start" class="overlay show">
+    <div class="btn" id="play"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#fff6e0"/></svg></div>
+    <div class="hint"><div class="rail"></div><svg class="hand" viewBox="0 0 48 48"><path d="M20 6c-2 0-3 1.5-3 3.2V26l-3-3c-1.5-1.4-3.7-1-4.6.7-.6 1.1-.3 2.2.5 3.2L19 38c2.3 2.8 5.2 4 8.5 4H29c5.5 0 9-3.5 9-9V21c0-1.800-1.300-3-3-3s-3 1.200-3 3v-3c0-1.700-1.300-3-3-3s-3 1.300-3 3v-3.500C26 12.800 24.700 12 23.500 12S21 12.800 21 14.500V9.200C21 7.500 22 6 20 6z" fill="#fff6e0" stroke="#7a3a10" stroke-width="2" stroke-linejoin="round"/></svg></div>
+  </div>
+  <div id="over" class="overlay">
+    <div id="boss-icons"></div>
+    <div class="btn" id="again"><svg viewBox="0 0 24 24" fill="none" stroke="#fff6e0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></div>
+  </div>
+</div>
+<div id="boot"><i></i></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
