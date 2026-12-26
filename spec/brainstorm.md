@@ -95,3 +95,37 @@ Adrian's own reading of the footage, which refines the frame-sampling notes abov
 - **Huge bosses with large health bars that advance together with the enemies.** Boss health **scales with distance**: the farther the boss, the more HP it has, so reaching the far bosses requires a much bigger crowd.
 
 Notes: together these give three distinct decisions or sources of growth in one lane (steady +1 trickle, risky big gates, weapon swaps) and a built-in difficulty ramp along the lane length. The bosses advancing toward the player turns the lane into a race rather than a static target.
+
+---
+
+## 2026-12-26: Core loop and personal hook (user's direction)
+
+### The three-lane choice (core decision)
+The player controls a swarm and must choose, moment to moment, what to spend their attention and fire on. Three lanes:
+1. **Enemy lane:** shoot the enemies (and bosses) to hold them back.
+2. **Stream lane:** grab the stream of small +1 gates to grow the swarm.
+3. **Static-object lane:** deal damage to a static object (the statues) to unleash bigger bonuses: status effects, big multipliers, etc.
+
+Tension: the player can only be in one place, so every lane they serve is a lane they neglect.
+
+### Swarm and statues
+- The player controls a **swarm of entities**. At first these are cannons.
+- When a statue is broken it **unleashes its content**. If the player **grabs** it, the whole swarm **transforms into that** (example: a laser tank that shoots an instant laser).
+- The player may choose **not** to grab it and let it go offscreen. Grabbing is a choice with a cost (it takes the player away from other lanes, and it replaces the current weapon).
+
+### Entity count management: evolution levels
+- Each entity in the swarm **shoots a bullet every so often**.
+- To keep the number of entities and bullets manageable, entities have **evolution levels**. When the swarm reaches **15 entities, 5 of them morph into the next level** of that entity (bigger, shinier, stronger cannon).
+- An evolved entity shoots **a single but more powerful bullet**, which deals more damage at once to a boss or kills **up to n enemies**.
+- Applies to both entities and bullets (fewer, stronger of each).
+- Interpretation to confirm: the 5 low-level entities merge into 1 evolved entity, so the swarm shrinks while the firepower stays or grows, and the process repeats at each level.
+
+### Personal hook: magic theme
+- Keep the **silhouette-style simple enemy** (the mass of small enemies stays simple and readable).
+- Make the **player and the bosses magic-themed**: the player is a **wizard**, the bosses are **typical RPG creatures** (dragons, goblins, centaurs, ...).
+- This replaces the blue-soldiers-vs-red-soldiers military feel with a fantasy one while keeping the readability.
+
+### Open points raised by this entry
+- What are the swarm entities in a wizard setting (they start as "cannons")? The name "Swarm Cannon" may need to fit.
+- Which levels/lengths, how fast bosses advance, and how the three lanes are laid out on screen (side by side, one fixed camera) are not decided.
+- Still needed: elevator pitch, visual references beyond Mob Control, ambience, 2D/3D choice.
