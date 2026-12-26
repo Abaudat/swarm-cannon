@@ -288,3 +288,9 @@ Requirements for the prototype (carry into the spec):
 - The horde (count, boss HP, boss damage) ramps faster than a non-growing swarm can handle, so shooting alone eventually loses; neglecting the enemy lane loses too (each enemy crossing the line removes 1).
 - Gates and statues that are not grabbed or broken scroll offscreen and are gone, so greed in one lane costs the others.
 - Next step: user said "let's get to it", so the spec freeze is proposed next.
+
+---
+
+## 2026-12-26: Spec freeze approved
+
+User approved the draft spec with one change: **start the run with 1 apprentice** (not 5). Filled defaults accepted: 4 familiars (fire, lightning, ice, arcane beam), boss escalation goblin chief, centaur, ogre, wyvern, dragon, then repeat; start values for gate and statue cadence. spec.md written from this log.
