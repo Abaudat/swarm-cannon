@@ -156,3 +156,10 @@ Decision: the swarm entities are **apprentices or familiars** (not cannons or tu
 - Level 1 fires a small bolt; higher levels fire one big projectile that deals more damage to bosses or kills up to n enemies.
 - Each level must read at a glance in a mixed swarm (size, robe colour, aura).
 - The user wanted more than 3 levels; 6 accepted over a longer chain. Names are placeholders.
+
+---
+
+## 2026-12-26: Run structure
+
+Decision: **endless run, no score.** No end boss and no level completion. Bosses keep coming, with HP scaling with distance, so difficulty only rises.
+Open: how the player measures progress without a score, what happens when the run ends, and how a lose condition works.
