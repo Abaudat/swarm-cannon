@@ -49,3 +49,36 @@ Gameplay reference. Started as a one-week hypercasual prototype, later "hybridis
 - Ambience / feel
 - Style (2D/3D, camera) and why
 - Scope of ads and monetization in a prototype: simulated or absent?
+
+---
+
+## 2026-12-26: Mob Control ad visuals and feel (what makes it enticing)
+
+### How this was gathered, and limits
+Written sources say almost nothing about the visuals of Mob Control ads. The AdMapix, MobileAction and PocketGamer pages only describe them as "a 30-second crowd-runner gameplay clip" or "animated beings in a mob". The only direct creative insight found is generic: failure hooks, text prompts, "riveting music", "powerful visual effects". The NextBigGames breakdown is paywalled.
+
+So the observations below come from **sampling frames of three videos on the YouTube channel "Mob Control Ads"** ("The 999 Wall: One x5 Gate to Break It", "Outnumbered at the Final x100 Gate", "Snowy Death Run (Mob FAILED)"; 43-60s, 16:9). I could not hear audio, could not watch motion, and saw about 10 frames per video. Everything about **sound, animation timing and camera motion is therefore unknown**. These are also not guaranteed to be the paid UA creatives, only ad-style clips from the same brand.
+
+### What is on screen (observed)
+- **Camera:** high, behind the cannon, looking down a single narrow road that runs to a boss/base at the top. The player's whole world is one lane, so the eye always knows where to look.
+- **Palette:** a near-monochrome, desaturated environment (grey asphalt, beige desert, pale snow and fog) with a few saturated accents: **blue = player** (crowd, +1 tiles), **red = enemy** (a solid red carpet of units, red base), **purple = multiplier gates** (x2, x3, x4, x99, x100), **orange/yellow = fire, explosions and power-ups**. Colour carries all the game state with zero reading required.
+- **Numbers as the main visual language:** big white numerals on dark plates ("1000", "590", "99"), HP bars over bosses, ever-longer rows of "+1" and "x16/x17/x18" tiles. Numbers growing is the spectacle.
+- **Scale contrast:** a handful of blue units against a huge enemy mass and giant bosses (a 1000-HP skeleton, a stone golem, a blue brute, a screaming horror in the snow ad). The crowd is tiny, then huge, then the enemy is tiny: size escalation is the story.
+- **Gates as set pieces:** purple glowing multiplier panels, stacked x2/x3/x4 rows, one huge final x99/x100. Each gate is a visible "your decision pays off" moment.
+- **Crowd rendering:** hundreds to thousands of tiny blue units rendered as a dense, flowing mass, with each unit visible at the edges. It reads as one liquid object rather than a list of characters.
+- **Effects:** fire trails on projectiles, glowing yellow ring under the cannon, flame bursts on impact, glowing gate flashes. Effects are saturated and large compared to the muted world.
+- **Branding:** a small logo pinned in the top-left corner the whole time, a big colourful key-art end card (blue character mascots, explosion, fiery blue-to-orange gradient) and a fake search bar typing "Mob Control" as the call to action.
+- **Fail ad ("Snowy Death Run"):** the same game footage, but a **red vignette pulses around the screen edges** as the crowd shrinks against a boss (HP 920 → 191), with a single green crowd, a thin lane and a near-black enemy mass. Visual tension is carried by the red border plus numbers dropping, with no text needed in the frames sampled.
+
+### Why it is enticing (interpretation, partly backed by the written sources)
+1. **Instant readability.** Blue vs red vs purple means a viewer understands who is winning in under a second, in any language. Fits the Telegram ads profile's note that Voodoo creative is "light on language".
+2. **Numbers going up is the reward.** x2, x3, x99, x100 are visible arithmetic escalation. The ad sells "your crowd gets absurdly big", which is the exact payoff of the game.
+3. **Tension and release.** The 999 wall, the final x100 gate and the failing run all set up a threshold ("can the crowd beat the boss?") and then resolve or fail. This matches the PocketGamer / AppsFlyer finding that failure and near-miss tension can outperform pure success (AppsFlyer 2025: "Pure Failure" +65% IPM on social for casual games).
+4. **Muted world, hot accents.** Desaturated terrain makes the saturated crowd and effects pop on a phone-sized feed, and the single lane focuses attention.
+5. **Real gameplay is the ad.** The creative and the game share the same camera and look, so there is no expectation gap (the one analyst who calls some ads misleading refers to other creatives, not these).
+6. **Brand pinned in a corner and a search-bar end card** make the whole thing a direct "go find this game" prompt even without a store button.
+
+### Implications for Swarm Cannon (not decisions)
+- The "money shot" (crowd multiplying through gates into a boss) must look good at phone-feed size: strong colour coding, desaturated environment, few big numbers.
+- Think of every level as a clip: a threshold, an escalation, and either a win or a fail that is readable without text.
+- To be tested: whether we want the same palette logic (player/enemy/gate colours) or a deliberately different identity that stays readable.
