@@ -213,3 +213,11 @@ Damage is counted in apprentice-equivalents. A hit on a lone Grand Wizard (3,125
 
 My draft that preceded it (for the log): "...but you can only fight on one lane at a time. Hold back an endless horde, catch the stream of free recruits, or crack open the statues for a new spell, before the next dragon reaches your line." The user's version drops the one-lane-at-a-time tension and the statue/spell choice.
 Open: whether the lane-splitting choice is the hook and should appear in the pitch; the pitch is still fairly generic.
+
+---
+
+## 2026-12-26: Hook (decided)
+
+The hook is the one in the user's pitch: **your apprentices multiply, merge and evolve into archmages** (satisfying growth of a magical squad against an endless horde). The three-lane split of attention is the supporting mechanic that makes growth a decision rather than automatic, but the pitch leads with the growth.
+Interpretation: "the hook I shared" read as the merge-and-evolve growth in pitch v1; the magic/RPG theme is the personal twist on top of it.
+Pitch v1 stands as the working pitch.
