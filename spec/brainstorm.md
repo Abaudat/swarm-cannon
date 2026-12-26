@@ -129,3 +129,9 @@ Tension: the player can only be in one place, so every lane they serve is a lane
 - What are the swarm entities in a wizard setting (they start as "cannons")? The name "Swarm Cannon" may need to fit.
 - Which levels/lengths, how fast bosses advance, and how the three lanes are laid out on screen (side by side, one fixed camera) are not decided.
 - Still needed: elevator pitch, visual references beyond Mob Control, ambience, 2D/3D choice.
+
+---
+
+## 2026-12-26: Swarm entities
+
+Decision: the swarm entities are **apprentices or familiars** (not cannons or turrets). The player is the wizard directing them. Exact split between apprentices and familiars, and the evolution chain, still to be defined.
