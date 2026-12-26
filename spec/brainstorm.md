@@ -163,3 +163,14 @@ Decision: the swarm entities are **apprentices or familiars** (not cannons or tu
 
 Decision: **endless run, no score.** No end boss and no level completion. Bosses keep coming, with HP scaling with distance, so difficulty only rises.
 Open: how the player measures progress without a score, what happens when the run ends, and how a lose condition works.
+
+---
+
+## 2026-12-26: Damage and lose condition
+
+- **The swarm is the health.** There is no separate health bar and no lives.
+- Each **enemy** that connects deals **1**. Each **boss** deals a **scaling number** (grows with the boss).
+- **Each point of damage removes 1 from the player swarm**, **un-merging if necessary**: if no level-1 apprentice is left to remove, a higher-level entity splits back into 5 of the level below, then one is removed.
+- Interpretation to confirm: damage is counted in apprentice-equivalents (the table of worth values), so merging does not change total health, only the count on screen and the bullet count.
+- The run ends when the swarm is gone (consistent with endless, no score).
+- Open: where and how enemies connect with the swarm, and how the player moves between lanes.
