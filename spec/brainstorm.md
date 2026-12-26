@@ -221,3 +221,46 @@ Open: whether the lane-splitting choice is the hook and should appear in the pit
 The hook is the one in the user's pitch: **your apprentices multiply, merge and evolve into archmages** (satisfying growth of a magical squad against an endless horde). The three-lane split of attention is the supporting mechanic that makes growth a decision rather than automatic, but the pitch leads with the growth.
 Interpretation: "the hook I shared" read as the merge-and-evolve growth in pitch v1; the magic/RPG theme is the personal twist on top of it.
 Pitch v1 stands as the working pitch.
+
+---
+
+## 2026-12-26: Ambience reference ("The Midnight Express" prompt) and adapted art-direction prompt
+
+### Reference the user likes
+A long art-direction prompt for a real-time 3D scene, "The Midnight Express": a luxurious magical passenger train crossing a snowy mountain wilderness at night. Key qualities the user is drawn to:
+- Feeling: **warm, safe, enchanted, immersed; solitude, adventure and childhood wonder**.
+- **Warm amber interior light against cool silvery-blue moonlight and snow**, northern lights, deep emerald and midnight-blue, brass and mahogany.
+- Ambition of a high-budget animated feature: soft rich lighting, bounce light, tactile materials, filmic tone mapping, restrained bloom and grain, careful colour grading, layered depth and atmosphere, everything authored from scratch (procedural, no external assets).
+- Subtle, layered, never-synchronized ambient motion; no interface clutter.
+Visual/ambience reference only; the game is not a train.
+
+### Adapted prompt for Swarm Cannon (proposal, not yet confirmed as a decision)
+
+**Swarm Cannon: The Lantern Road**
+
+Create a gorgeous, fully realized, real-time 3D prototype of a tiny wizard and a growing swarm of apprentices defending an enchanted snowy road against an endless horde through a moonlit winter night. Aim for the artistic ambition of a high-budget animated feature film, but keep it a playable, readable game that runs smoothly on a phone browser held in portrait.
+
+*The feeling.* Warm, safe, enchanted, with childhood wonder, and a cosy sense of solitude and adventure: a small circle of lantern-light holding back an endless dark. The player is a proud teacher watching their students grow. The threat is big but never grim.
+
+*Everything from scratch.* All geometry, materials, textures, shaders, particles and animation are procedural and authored for this project. No asset packs, downloaded textures or HDRIs.
+
+*The playfield.* A raised, cobbled road of three lanes running up the screen into the distance: the enemy lane, the stream lane of endless small glowing +1 gates, and the statue lane with large bonus gates and ancient stone statues. The camera sits high and behind the swarm, looking up the road (portrait first). Around the road: snow-laden pine forest with organic silhouettes, jagged moonlit mountains, valleys of mist, a veiled moon, a starfield with slow turquoise and emerald aurora, falling snow of varying flake sizes. Distant tiny cabin windows. Depth through layered fog, atmospheric perspective and parallax, with the road disappearing into mist where the horde comes from.
+
+*The cast and colour coding.* Readability comes first: warm vs cold, and a few strong shapes.
+- **Apprentices:** chunky, cute, tiny robed wizards, each carrying a warm lantern or glowing staff tip. The swarm reads as a river of warm amber-gold light against the cold blue night. The six evolution levels (Apprentice, Adept, Mage, Sorcerer, Archmage, Grand Wizard) each have a clear silhouette and size, robe colour (emerald and midnight-blue family with gold trim) and aura, so a mixed swarm stays legible. Merging is a small celebration: five gather, a flash of light, one grander figure appears.
+- **The horde:** a huge mass of simple, dark silhouettes with faint cold or ember eyes, running off past the top of the screen. No detail; the volume and the cold colour are the point.
+- **Bosses:** big RPG creatures (dragons, goblin chiefs, centaurs, ...), the most detailed and characterful models in the game, with big health bars, advancing with the horde. They are the scale payoff: moonlit rim light, breath and eyes glowing.
+- **Statues:** weathered, mossy stone with frost and rune carvings. When broken they burst open and release a glowing familiar of a school of magic (fire, lightning, ice, arcane beam). The whole swarm takes on that school's colour and attack.
+- **Gates:** glowing rune portals: soft, small ones on the +1 stream; bigger, brighter, richer ones for x2, x4, x10, +99. Numbers are big, clean and legible.
+
+*Lighting.* The most important part. Pools of golden lantern light from the swarm, buttery soft shadows with penumbra, coloured bounce light on snow (warm gold near the swarm, blue away from it), cool silvery moonlight across the scene, volumetric light shafts and floating motes, glowing rune gates casting coloured light on the snow, spell bolts lighting the horde as they pass. Clear hierarchy: the swarm and the gate in front of you are the brightest things on screen; the background is quiet and dim.
+
+*Materials.* Distinct and tactile: snow with soft diffusion, crystalline sparkle and blue shadows; wet stone cobbles; frosted weathered statue stone; wool and velvet robes with a soft sheen; brass and gold trim; glowing rune glass. Bevelled edges that catch the light; no flat untreated primitives.
+
+*Motion and atmosphere.* Layered and never synchronized: the swarm bobbing and swaying in formation, lanterns swinging, robes and scarves fluttering, snow swirling, mist drifting, aurora slowly evolving, spell trails, hit and merge effects with satisfying weight. The horde flows like a liquid. Exercise restraint; the effects serve readability.
+
+*Rendering and grade.* HDR with filmic tone mapping, graceful highlight roll-off, soft restrained bloom around lights and spells, ambient and contact occlusion, subtle depth of field, light film grain and vignette, solid antialiasing. Warm amber highlights, deep emerald midtones, cool midnight-blue shadows, graded as one cohesive identity. No washed-out light, over-bloom, over-saturation or aggressive sharpening.
+
+*Game-first constraints.* Thousands of units on screen (instancing, billboards or cheap impostors for the horde, fake global illumination with light blobs, baked-style gradients and additive glow rather than expensive real GI). Stable frame rate on a mid-range phone. Clean, minimal UI: lane feedback, boss health bars, nothing else. The world must read at the size of a phone feed: the clip of a swarm of apprentices merging into archmages and a boss falling should look beautiful in a short video. No exploration or first-person camera; instead, subtle camera sway, boss entrance moments, and a small cinematic push-in on merges and evolutions.
+
+*Final polish.* Inspect the rendered result in motion, from the phone viewport, and critique it as an art director: anything flat, artificial, repetitive, noisy or hard to read gets refined. I want to open the game and want to stay inside that little circle of lantern light for just one more run.
