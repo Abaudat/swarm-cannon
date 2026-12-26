@@ -174,3 +174,9 @@ Open: how the player measures progress without a score, what happens when the ru
 - Interpretation to confirm: damage is counted in apprentice-equivalents (the table of worth values), so merging does not change total health, only the count on screen and the bullet count.
 - The run ends when the swarm is gone (consistent with endless, no score).
 - Open: where and how enemies connect with the swarm, and how the player moves between lanes.
+
+---
+
+## 2026-12-26: Damage model clarified (supersedes the "interpretation" above)
+
+Damage is counted in apprentice-equivalents. A hit on a lone Grand Wizard (3,125) leaves 3,124, which splits into **4 Archmages, 4 Sorcerers, 4 Mages, 4 Adepts and 4 Apprentices** (4x625 + 4x125 + 4x25 + 4x5 + 4x1). In general, removing 1 breaks the smallest unit that can cover it into 4 of every level below it plus 4 of level 1 (the swarm is always representable in base 5 with at most 4 of each level).
