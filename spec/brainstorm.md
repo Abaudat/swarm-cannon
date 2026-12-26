@@ -188,3 +188,12 @@ Damage is counted in apprentice-equivalents. A hit on a lone Grand Wizard (3,125
 - **Merge when 5 entities of the same level exist**: they become 1 entity of the next level. The swarm therefore never holds more than 4 of any level, which is at most 24 bodies with 6 levels (4 each of levels 1-5, plus Grand Wizards at the top).
 - This is consistent with the damage rule: removing 1 apprentice-equivalent always leaves a valid swarm that needs no re-merge.
 - The earlier "15 entities, 5 morph" wording is replaced by this rule.
+
+---
+
+## 2026-12-26: Swarm movement and firing
+
+- The swarm **follows the player's move** (finger or mouse, horizontal), as a formation with some width.
+- Each entity **fires straight ahead** (up the screen), so a swarm that is wide enough **can split its fire between lanes**: entities over the enemy lane hit enemies, entities over the stream lane catch +1 gates, entities over the static lane damage the statue.
+- Consequence: swarm width (body count and spacing) and where the player parks it decide how much firepower each lane gets. Higher levels mean fewer, stronger bodies and therefore a narrower, more focused swarm.
+- Open: exact lane layout and how enemies connect with the swarm.
