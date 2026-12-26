@@ -82,3 +82,16 @@ So the observations below come from **sampling frames of three videos on the You
 - The "money shot" (crowd multiplying through gates into a boss) must look good at phone-feed size: strong colour coding, desaturated environment, few big numbers.
 - Think of every level as a clip: a threshold, an escalation, and either a win or a fail that is readable without text.
 - To be tested: whether we want the same palette logic (player/enemy/gate colours) or a deliberately different identity that stays readable.
+
+---
+
+## 2026-12-26: User's additional observations on Mob Control (ads and gameplay)
+
+Adrian's own reading of the footage, which refines the frame-sampling notes above:
+- **Multiplier gates** are the central visual, obviously.
+- **Statues:** destructible "statues" on the lane. Killing one **swaps the cannon for a different one with another type of attack**. This is the in-run weapon progression.
+- **Two gate lanes side by side:** an **endless lane of small gates (+1, +1, +1...)** that keeps feeding the crowd, and a **second lane of larger bonus gates** (+99, x2, x4, x10). This corrects the earlier reading of the "+1" rows as mere tiles: they are a continuous small-gate lane, with the big multipliers on the other lane.
+- **Huge enemy swarm** that stretches **all the way offscreen**, so the threat always looks bigger than what is visible.
+- **Huge bosses with large health bars that advance together with the enemies.** Boss health **scales with distance**: the farther the boss, the more HP it has, so reaching the far bosses requires a much bigger crowd.
+
+Notes: together these give three distinct decisions or sources of growth in one lane (steady +1 trickle, risky big gates, weapon swaps) and a built-in difficulty ramp along the lane length. The bosses advancing toward the player turns the lane into a race rather than a static target.
